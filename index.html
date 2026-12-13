@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b55">
+  <meta name="description" content="Dein persönliches Ernährungstagebuch">
+  <title>Mein Kalorienzähler</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="logo">🥑</div><div><h1>Mein Kalorienzähler</h1><p>Dein Ernährungstagebuch</p></div></div>
+    <button id="installBtn" class="install hidden">App installieren</button>
+  </header>
+
+  <main>
+    <section class="welcome card">
+      <div><p class="eyebrow">DEIN TAGESZIEL</p><h2 id="dateLabel">Heute</h2><p class="muted">Auf dem Weg von <b>85 kg</b> zu <b>75 kg</b>.</p></div>
+      <div class="ring" id="calorieRing"><div><strong id="calories">0</strong><small>kcal gegessen</small></div></div>
+      <div class="remaining"><strong id="remaining">2.050</strong><span>kcal übrig</span></div>
+      <div class="progress"><span id="calorieBar"></span></div>
+      <p class="muted small">Orientierungsziel: 2.050 kcal pro Tag. Dein tatsächlicher Bedarf kann abweichen.</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat card"><span>🍬 Zucker</span><strong id="sugar">0 g</strong><small>Tagesmenge</small></div>
+      <div class="stat card"><span>💪 Eiweiß</span><strong id="protein">0 g</strong><small>Ziel: ca. 140 g</small></div>
+      <div class="stat card"><span>🍞 Kohlenhydrate</span><strong id="carbs">0 g</strong><small>Tagesmenge</small></div>
+      <div class="stat card"><span>🥑 Fett</span><strong id="fat">0 g</strong><small>Tagesmenge</small></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><div><p class="eyebrow">DEIN TAGEBUCH</p><h2>Mahlzeit hinzufügen</h2></div><span class="pill">Heute</span></div>
+      <form id="mealForm">
+        <label for="mealName">Was hast du gegessen oder getrunken?</label>
+        <input id="mealName" required placeholder="z. B. Haferflocken mit Milch">
+        <label for="mealPhoto">Optional: Foto aufnehmen oder auswählen</label>
+        <input id="mealPhoto" type="file" accept="image/*" capture="environment">
+        <img id="photoPreview" class="preview hidden" alt="Vorschau deines Essens">
+        <p class="hint">Das Foto wird hier nur als Hilfe angezeigt. Die Nährwerte bitte anhand der Verpackung oder einer Schätzung eintragen.</p>
+        <div class="field-grid">
+          <div><label for="kcal">Kalorien (kcal)</label><input id="kcal" type="number" min="0" step="1" required placeholder="z. B. 450"></div>
+          <div><label for="sugarInput">Zucker (g)</label><input id="sugarInput" type="number" min="0" step="0.1" value="0"></div>
+          <div><label for="proteinInput">Eiweiß (g)</label><input id="proteinInput" type="number" min="0" step="0.1" value="0"></div>
+          <div><label for="carbsInput">Kohlenhydrate (g)</label><input id="carbsInput" type="number" min="0" step="0.1" value="0"></div>
+          <div><label for="fatInput">Fett (g)</label><input id="fatInput" type="number" min="0" step="0.1" value="0"></div>
+          <div><label for="fiberInput">Ballaststoffe (g)</label><input id="fiberInput" type="number" min="0" step="0.1" value="0"></div>
+        </div>
+        <button class="primary" type="submit">＋ Mahlzeit speichern</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><h2>Deine Mahlzeiten</h2><button id="clearDay" class="text-btn">Tag zurücksetzen</button></div>
+      <div id="mealList" class="meal-list"><p class="muted">Noch keine Mahlzeiten eingetragen.</p></div>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">DEIN FORTSCHRITT</p><h2>Gewicht eintragen</h2>
+      <div class="weight-row"><div><strong id="currentWeight">85,0 kg</strong><small>Letzter Eintrag</small></div><div class="weight-input"><input id="weightInput" type="number" min="30" max="300" step="0.1" placeholder="kg"><button id="saveWeight" class="secondary">Speichern</button></div></div>
+      <div class="goal-line"><span>Start: 85 kg</span><span>Ziel: 75 kg</span></div>
+      <div class="progress"><span id="weightBar"></span></div>
+      <p id="weightMessage" class="muted small">Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
+    </section>
+  </main>
+  <footer>Deine Einträge bleiben lokal auf diesem Gerät. Nährwerte sind Schätzungen und ersetzen keine medizinische Beratung.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Mein Kalorienzähler",
+  "short_name": "Kalorienzähler",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f2f7f4",
+  "theme_color": "#176b55",
+  "description": "Dein persönliches Ernährungstagebuch",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
