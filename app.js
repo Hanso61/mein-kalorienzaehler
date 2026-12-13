@@ -17,7 +17,7 @@ function render(){
  if(!data[today()].length){list.innerHTML='<p class="muted">Noch keine Mahlzeiten eingetragen.</p>'}
  data[today()].forEach((m,i)=>{const el=document.createElement('div');el.className='meal';el.innerHTML=`<div><strong>${escapeHtml(m.name)}</strong><small>Zucker ${fmt(m.sugar)} g · Eiweiß ${fmt(m.protein)} g · KH ${fmt(m.carbs)} g · Fett ${fmt(m.fat)} g</small></div><div class="meal-right"><b>${fmt(m.kcal)} kcal</b><button class="delete" data-i="${i}">Löschen</button></div>`;list.appendChild(el)});
  document.querySelectorAll('.delete').forEach(b=>b.onclick=()=>{data[today()].splice(Number(b.dataset.i),1);save();render()});
- const latest=weights.at(-1)?.weight??85;$('currentWeight').textContent=fmt(latest)+' kg';
+ const latest=weights.length ? weights[weights.length-1].weight : 85;
  const lost=85-latest;$('weightBar').style.width=Math.max(0,Math.min(100,lost/10*100))+'%';
  $('weightMessage').textContent=latest<=75?'Ziel erreicht – stark gemacht!':`Noch ${fmt(Math.max(0,latest-75))} kg bis zu deinem Ziel.`;
 }
